@@ -7,7 +7,9 @@
 
 **Reference app (copy from it):** GitHub repository `fishboyjr/fishboyjr-academic-games-presidents`, branch `claude/nice-ramanujan-zot6qe`.
 
-> **To the new session:** attach that repository (read access is enough) and copy the shared files listed in [Section 6](#6-reuse-these-files-from-the-presidents-app) instead of rebuilding them. The look and the "feel" (stamps, confetti, sounds, Pat) live in those files.
+> **To the new session:** attach that repository (read access is enough) and copy the shared files listed in [Section 6](#6-reuse-these-files-from-the-presidents-app) instead of rebuilding them. The layout and the "feel" (notebook cards, stamps, confetti, sounds, mascot reactions) live in those files.
+>
+> **The new game is not about presidents.** Keep the notebook style, layout, components and game features. **Leave out everything American or presidential:** Pat the eagle, the red-white-blue palette, the star icon, "campaign button" icons and the Voter→President ranks. Replace them with a mascot, colors, icon and ranks that fit the new game. **Show me 3 options for each (as preview images) and recommend one before building.** See [Section 4](#4-look-and-feel-explorers-notebook-style).
 
 ---
 
@@ -64,7 +66,7 @@ Adapt these to the new game's rules. Each item notes how it worked in Presidents
 | Mode | Presidents version |
 |---|---|
 | **Tournament Round** | A realistic practice round matching the official rules (Presidents: 12 questions, 3 clues each, 6/4/2 points). |
-| **Theme drill** | A drill for the year's theme, shown first with a red **THEME** stamp. |
+| **Theme drill** | A drill for the year's theme, shown first with an accent-colored **THEME** stamp. |
 | **Worksheet Drills** | One drill per AGLOA worksheet, with progress per worksheet. |
 | **Quick Mix** | 10 random facts from all worksheets. |
 | **Review My Misses** | Missed facts grouped **by category**. Kids practice one category or **"Review all misses."** |
@@ -79,12 +81,12 @@ Adapt these to the new game's rules. Each item notes how it worked in Presidents
   - Kids **can change their pick before committing**. Tap a tile to pick it, tap another to change, tap the same one again to un-pick.
   - The **"Lock in #N ✓"** button commits the answer and shows the result right away.
 - **Time running out:** if the last clue runs out of time with a pick made, the pick counts as the answer.
-- **During the round:** progress dots at the top (green = right, red = missed, gold = current). Hidden clues show as dashed "Clue 2 is coming…" cards.
+- **During the round:** progress dots at the top (green = right, accent color = missed, gold = current). Hidden clues show as dashed "Clue 2 is coming…" cards.
 - **Right answer:** a big rubber stamp ("+6 ✓ CORRECT") lands and fades after about 2 seconds, with confetti and a cheer sound. The correct tile glows green and the other tiles fade.
-- **Wrong answer:** a gentle shake and a soft "womp" sound, with a navy stamp.
+- **Wrong answer:** a gentle shake and a soft "womp" sound, with a stamp in the second accent color.
 - **Results screen:**
   - **Score:** a big number, plus a **"New record!"** sticker when the kid beats their personal best.
-  - **Rank ladder:** Presidents used Voter 0, Mayor 24, Governor 36, Senator 48, President 60 out of 72. Make a fitting ladder for the new game, and ask me for names and cutoffs.
+  - **Rank ladder:** Presidents used Voter 0, Mayor 24, Governor 36, Senator 48, President 60 out of 72. **Don't reuse those names.** Propose a ladder that fits the new game and its scoring, and ask me for names and cutoffs.
   - **Tally:** how many questions earned each point value.
   - **"Review the ones I missed":** each missed question with all of its clues.
   - **All answers:** a collapsible list of every question's answer.
@@ -109,11 +111,13 @@ Adapt these to the new game's rules. Each item notes how it worked in Presidents
 
 ---
 
-## 4. Look and feel: "Explorer's Notebook" in red, white and blue
+## 4. Look and feel: "Explorer's Notebook" style
 
-The style is a school notebook: lined paper, sticky-note cards, rubber stamps and handwritten headings, in red, white and blue.
+The style is a school notebook: lined paper, sticky-note cards, rubber stamps and handwritten headings. **Keep this style.** The Presidents app used red, white and blue because the game is American history. **The new app needs its own colors** that suit its game. Keep the same structure: a main accent, a second accent, a gold highlight, green for "right", plus paper, ink and card colors, all with a dark-mode version. Show me 3 palette options and recommend one.
 
-### Colors (CSS variables, in `css/app.css`)
+### Colors in the Presidents app (CSS variables, in `css/app.css`): rename and recolor these for the new game
+
+Variable names like `--red` and `--navy` are tied to the old colors. In the new app, rename them by role, e.g. `--accent`, `--accent-2`, `--highlight`, `--right`, and keep the same `-dk` / `-soft` shades.
 
 ```css
 :root {
@@ -131,31 +135,31 @@ The style is a school notebook: lined paper, sticky-note cards, rubber stamps an
 
 ### Fonts (stored in `/fonts`, so the app works offline; both under the SIL Open Font License)
 
-- **Patrick Hand:** headings, buttons, numbers, Pat's speech, stamps.
+- **Patrick Hand:** headings, buttons, numbers, the mascot's speech, stamps.
 - **Nunito** (weights 500–900): body text and **all clue/fact text**, because it's easier to read.
 
 ### Page
 
-- **Background:** cream paper with blue ruled lines every 32px, plus a red margin line at 18–20px from the left. Content is padded left (34px, or 48px on wide screens) so it starts right of the margin.
-- **Top bar:** navy with a 5px red bottom border. On the left, a star icon and "Presidents #16–33" (swap in the new game's name). On the right, links for Home, Study and About, and a ⚙️ gear for Settings.
-  - Under 440px wide, only the star icon shows, so the menu fits.
+- **Background:** paper with ruled lines every 32px, plus a margin line at 18–20px from the left (Presidents: cream paper, blue lines, red margin; use colors from the new palette). Content is padded left (34px, or 48px on wide screens) so it starts right of the margin.
+- **Top bar:** in the main color, with a 5px accent-colored bottom border. On the left, the app icon and the app name with the range (Presidents: a star and "Presidents #16–33"; **use a new icon** that fits the game). On the right, links for Home, Study and About, and a ⚙️ gear for Settings.
+  - Under 440px wide, only the icon shows, so the menu fits.
 
 ### Components (all in `css/app.css`)
 
 | Component | Look |
 |---|---|
 | `.card` | White card, 2px ink border, 8px radius, hard 3px offset shadow, like a sticky note. Optional `.tape` adds a strip of yellow tape. |
-| `.mi` | Home menu card, slightly tilted (±0.5°). It has a round "campaign button" icon (`.ic`: red, `.blue` or `.gold`) and a handwritten title. `.theme` gives it a red border. |
-| `.btn` | Chunky button with a 4px bottom shadow that presses down. Variants: red (default), `.blue`, `.secondary` (outline), `.ghost`. |
+| `.mi` | Home menu card, slightly tilted (±0.5°). It has a round badge icon (`.ic`, an emoji in a colored circle with a white ring, in one of three accent colors) and a handwritten title. `.theme` gives it an accent border. |
+| `.btn` | Chunky button with a 4px bottom shadow that presses down. Variants: main accent (default), second accent (Presidents: `.blue`), `.secondary` (outline), `.ghost`. |
 | `.stamp` | Small tilted rubber-stamp label, e.g. THEME. |
 | `.chip` | Dashed-border label, e.g. "🔥 Best round: 48". |
 | `.seg` | Three-button range picker. Big handwritten numbers with a small label underneath ("Round 1"). |
-| `.grid` / `.tile` | Answer tiles: 3 columns on phones, 5 on tablets, 6 on desktop. Big handwritten number plus a small name. States: selected (navy), `.right` (green glow), `.wrong` (red), `.dim`. |
+| `.grid` / `.tile` | Answer tiles: 3 columns on phones, 5 on tablets, 6 on desktop. Big handwritten number plus a small name. States: selected (second accent), `.right` (green glow), `.wrong` (main accent), `.dim`. |
 | `.dots` | Round progress, one dot per question. |
-| `.clue` | Clue card with a round points badge: 6 red, 4 navy, 2 gold. `.wait` is the dashed "coming" card. |
+| `.clue` | Clue card with a round points badge colored by value (Presidents: 6 red, 4 navy, 2 gold). `.wait` is the dashed "coming" card. Adapt it to the new game's scoring. |
 | `.bigstamp` | Animated result stamp. It slams in, then fades out after 2 seconds. |
-| `.confetti` | Red, white, blue, gold and green pieces. Cleared whenever the screen changes. |
-| `.feedback` | Green box for right answers, red for misses. |
+| `.confetti` | Pieces in the app's palette (the colors are set in `confetti()` in `js/app.js`). Cleared whenever the screen changes. |
+| `.feedback` | Green box for right answers, soft accent-colored box for misses. |
 | `.modal` | The in-page "Quit for now?" box. |
 | `.study-head` | The pinned header on study pages. |
 
@@ -163,15 +167,18 @@ The style is a school notebook: lined paper, sticky-note cards, rubber stamps an
 
 Animations are skipped when the device asks for reduced motion (`prefers-reduced-motion`).
 
-### Pat the eagle (mascot)
+### Mascot: a new one for the new game
 
-- **Who he is:** **Pat** (short for Patriot), a cartoon bald eagle in a **star-spangled top hat and red bow tie**.
-- **How he's drawn:** an SVG sprite in `index.html` with 3 faces:
-  - `pat-happy`: waving, for greetings and tips;
-  - `pat-cheer`: wings up, hat tipped, with a little hop, for right answers and high scores;
-  - `pat-oops`: worried, with a sweat drop and a wobble, for misses, quitting, or a page that isn't found.
-- **How to show him:** `pat(text, mood)` in `js/app.js`. He appears next to a speech bubble whose tail points at him.
-- **Keep Pat in the new app** unless I ask for a different mascot. Change his lines to fit the new game; the Presidents ones were "Great detective work!", "On the FIRST clue? Wow!", "Every miss makes you smarter!" and "8 more points to Senator!".
+- **Presidents had Pat the eagle** (short for Patriot, in a star-spangled top hat). **Don't use Pat.** Create a new cartoon mascot that fits the new game, with a name.
+- **Show me 3 mascot options first:** mock them up as images, each with all 3 faces and how it looks at the small in-app size, then recommend one. This is how we picked Pat.
+- **Keep how the mascot works:**
+  - **How it's drawn:** an SVG sprite in `index.html` (sharp at any size, the same on every device, works offline) with 3 faces as symbols:
+    - **happy:** greetings and tips;
+    - **cheer:** with a little hop, for right answers and high scores;
+    - **oops:** with a wobble, for misses, quitting, or a page that isn't found.
+  - **How to show it:** a helper like `pat(text, mood)` in `js/app.js`, which you can rename (e.g. `mascot(text, mood)`). It appears next to a speech bubble whose tail points at it.
+  - **Write new lines** for the new game. Pat's lines, for the tone: "Great detective work!", "On the FIRST clue? Wow!", "Every miss makes you smarter!", "8 more points to Senator!".
+- **Kid labels:** the home screen said "Hi, explorer!" and the results screen used presidential ranks. Pick a greeting and labels that suit the new game.
 
 ### Sounds (`js/sound.js`)
 
@@ -186,15 +193,15 @@ Animations are skipped when the device asks for reduced motion (`prefers-reduced
 - **Plain static web app.** No build step, no frameworks, no compiling. Vanilla JavaScript as ordinary `<script>` tags (not modules), so it also works opened straight from a file.
 - **Hosting:** GitHub Pages ("Deploy from a branch", root folder). `.nojekyll` is included.
 - **Installable and offline:**
-  - `manifest.webmanifest` (theme color `#1f3a93`, background `#fffaf0`).
+  - `manifest.webmanifest`. Set the theme color to the new main color and the background to the paper color (Presidents: `#1f3a93` and `#fffaf0`).
   - `sw.js` caches every file. **Bump `CACHE` on each release.**
-  - Icons: `icon.svg`, plus 192 and 512 PNGs rendered from the SVG with Playwright.
+  - Icons: `icon.svg`, plus 192 and 512 PNGs rendered from the SVG with Playwright. **Make a new icon** for the new game; Presidents used a white star with a stripe.
 - **Navigation:** hash routes in `js/app.js`: `#/`, `#/round`, `#/drills`, `#/drill/<sheetId|mix>`, `#/review`, `#/review/<sheetId|all>`, `#/study`, `#/study/<n>`, `#/settings`, `#/about`.
 
 ### File layout
 
 ```
-index.html              app shell, top bar, Pat SVG sprite, script tags
+index.html              app shell, top bar, mascot SVG sprite, script tags
 css/app.css             the whole look (light + dark)
 fonts/                  Patrick Hand + Nunito woff2 + OFL license texts
 js/data/<items>.js      chart/list data for the game (Presidents: presidents.js + RANGES)
@@ -203,7 +210,7 @@ js/data/quiz.js         clues pulled from the AGLOA quiz archive (generated by t
 js/store.js             settings + progress in localStorage (one key per app, settings migration, clearMisses, reset that keeps settings)
 js/sound.js             Web Audio sound effects
 js/engine.js            answer checking, drills, missed items, round builder
-js/app.js               all screens, Pat, quit check, router
+js/app.js               all screens, mascot, quit check, router
 sw.js, manifest.webmanifest, icons/
 tools/                  Python scripts that pull quiz-archive clues
 docs/SOURCES.md         sources and answer-key corrections (for coaches)
@@ -217,6 +224,7 @@ README.md
   - Use a special code for "either" cases. Presidents used `"C"` for Cleveland (#22 or #24).
 - **Progress per fact:** `{r: right count, w: wrong count, last: 1|0}`. A fact is "missed" if the last try was wrong or it's been missed more often than gotten right.
 - **Storage key:** give the new app its own localStorage key (e.g. `agp-<game>-v1`), so it never mixes progress with Presidents.
+- **Presidents-only parts:** Cleveland's two numbers, the Presidents Chart and the "Secretaries of State" theme. Replace them with whatever the new game's official materials use.
 
 ---
 
@@ -226,14 +234,15 @@ Copy them, then change only the game-specific parts:
 
 | File | What to change |
 |---|---|
-| `css/app.css` | Nothing, unless the game needs new components. |
+| `css/app.css` | **The colors** (the variables at the top, plus dark mode) and any red/navy names. Keep all components, spacing and animations. |
 | `fonts/*` | Nothing. |
 | `js/sound.js` | Nothing. |
 | `js/store.js` | Change `KEY` and the default settings. |
-| `index.html` | The title, top-bar text and script list. **Keep the Pat sprite.** |
+| `index.html` | The title, top-bar text, icon and script list. **Replace the Pat sprite** with the new mascot's 3 faces (same structure: one symbol per face). |
 | `sw.js` | Rename `CACHE` (e.g. `<game>-v1`) and update the file list. |
-| `manifest.webmanifest` | Name and description. |
-| `js/app.js` | Keep the helpers: `render`, `pat`, `confetti`, `shake`, the task/quit system, the in-page confirm, range picker, tiles, settings, router. Rewrite the game screens. |
+| `manifest.webmanifest` | Name, description and colors. |
+| `icons/` | New icon for the new game. |
+| `js/app.js` | Keep the helpers: `render`, the mascot helper (`pat`, renamed if you like), `confetti` (with new colors), `shake`, the task/quit system, the in-page confirm, range picker, tiles, settings, router. Rewrite the game screens, the mascot's lines and the rank ladder. |
 | `js/engine.js` | Keep the pattern; adapt to the new game's answer format and scoring. |
 
 ---
@@ -242,16 +251,17 @@ Copy them, then change only the game-specific parts:
 
 - [ ] Every screen at 390px and 360px wide: no sideways scrolling, and the top bar fits.
 - [ ] Light and dark mode both readable.
-- [ ] A full round, answering right, wrong and not at all: scores, rank and Pat's messages are correct.
+- [ ] A full round, answering right, wrong and not at all: scores, rank and the mascot's messages are correct.
 - [ ] Changing a pick before locking in, and the timer keeping its time.
 - [ ] Timer running out with and without a pick (use Playwright's `page.clock` to fast-forward).
 - [ ] "Quit for now?" from a link and from the back button; the timer keeps running under it.
 - [ ] Resets work **with pop-ups blocked**, including inside a sandboxed iframe like an app preview.
 - [ ] Item counts match the official answer key; no unknown answer codes.
 - [ ] No console errors.
+- [ ] Nothing presidential or American left over (Pat, eagle, star icon, red-white-blue, Voter→President ranks), unless the new game calls for it.
 
 ---
 
 ## 8. Kickoff message to paste into the new session
 
-> I want to build a study app for the Academic Games game **<GAME NAME>** for my kids (Michigan; Minor, Elementary and Middle divisions). This year's range/theme is **<…>**. Read the attached guide (`NEW-GAME-GUIDE.md`) first: it has my preferences and how my Presidents app is built. Attach my repo `fishboyjr/fishboyjr-academic-games-presidents` (read only) to copy the shared files and match its look. I created a new empty repo **<owner/name>** for this app. Start by researching AGLOA's official materials for <GAME NAME>, then propose a plan. Don't compile yet.
+> I want to build a study app for the Academic Games game **<GAME NAME>** for my kids (Michigan; Minor, Elementary and Middle divisions). This year's range/theme is **<…>**. Read the attached guide (`NEW-GAME-GUIDE.md`) first: it has my preferences and how my Presidents app is built. Attach my repo `fishboyjr/fishboyjr-academic-games-presidents` (read only) to copy the shared files and match its notebook look. This game isn't about presidents, so don't use Pat or the American theme: show me 3 options each for a new mascot and color palette, with a recommendation. I created a new empty repo **<owner/name>** for this app. Start by researching AGLOA's official materials for <GAME NAME>, then propose a plan. Don't compile yet.
